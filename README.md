@@ -92,7 +92,9 @@ Use case: photorealistic-natural. Asset type: landscape background plate for a p
 
 ## Deployment and AllMighties integration
 
-Set Node.js 22, run `npm ci` and `npm run build`, then serve the entire `dist/` directory. Vercel can use the included [configuration](vercel.json). For social link previews, set `VITE_SITE_URL` to the final public URL before building. That sets the canonical URL and absolute social image URL. For a static mount below the host root, set Vite’s base as well, for example `npm run build -- --base=/lightnings/`.
+Use Node.js 22, run `npm ci` and `npm run build`, then serve the entire `dist/` directory. The repository root contains the TypeScript entry point and development asset paths, which Vite resolves during the build. The included [Netlify configuration](netlify.toml) runs the build and publishes `dist/` for the production site. Vercel uses [vercel.json](vercel.json).
+
+For social link previews on another host, set `VITE_SITE_URL` to the final public URL before building. That sets the canonical URL and absolute social image URL. For a static mount below the host root, set Vite’s base as well, for example `npm run build -- --base=/lightnings/`.
 
 Lightnings can run as a standalone AllMighties product link or inside an iframe. For an iframe, give it a descriptive `title`, allow fullscreen if the host permits it, and give the frame a defined height. Preferences remain scoped to the simulator’s origin and may be session-only inside a restricted embed. An optional numeric `?seed=3182026` makes initial geometry reproducible for a given mode, viewport, and settings. The integration requires no APIs or credentials.
 
