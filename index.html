@@ -1,17 +1,247 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="./images/lightning.webp" type="image/x-icon">
-    <title>Lightnings</title>
-    <link rel="stylesheet" href="main.css">
-</head>
-<body>
-    
-  <canvas id="canvas"></canvas>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#080a14" />
+    <meta
+      name="description"
+      content="Shape procedural lightning in five interactive electric worlds. Tune the discharge, direct it with a touch, and explore your own palette."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lightnings — Procedural Electricity Lab" />
+    <meta
+      property="og:description"
+      content="Shape procedural lightning in five interactive electric worlds."
+    />
+    <meta property="og:image" content="%BASE_URL%social-preview.jpg" />
+    <meta
+      property="og:image:alt"
+      content="A blue energy orb surrounded by branching lightning in the Lightnings simulator"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Lightnings — Procedural Electricity Lab</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="logo" href="/logo.svg" />
+    <link rel="stylesheet" href="/main.css" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-orb" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(42 12 12)" />
+        <circle cx="12" cy="12" r="1.4" />
+      </symbol>
+      <symbol id="i-plasma" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m12 12 1-4 3-4m-4 8 4 2 4 1m-8-3-3 3-1 5m4-8L8 9 5 8" />
+        <circle cx="12" cy="12" r="1" />
+      </symbol>
+      <symbol id="i-storm" viewBox="0 0 24 24">
+        <path
+          d="M7.5 15.5H6a3.5 3.5 0 1 1 .6-6.9 5.5 5.5 0 0 1 10.6 1.2 3 3 0 0 1 0 5.7h-2.1m-2.5-3.7-3 5h3l-1.7 4"
+        />
+      </symbol>
+      <symbol id="i-tesla" viewBox="0 0 24 24">
+        <path d="M3 6v12m18-12v12M3 12h4l3-5 4 10 3-5h4" />
+      </symbol>
+      <symbol id="i-freeform" viewBox="0 0 24 24">
+        <circle cx="5" cy="6" r="2" />
+        <circle cx="19" cy="5" r="2" />
+        <circle cx="17" cy="19" r="2" />
+        <path d="m7 7 8 10m-8-11 10-1m1.7 2-1.4 10" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" /></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M4 12a8 8 0 1 1 2.25 5.6M4 6v6h6" />
+      </symbol>
+      <symbol id="i-fullscreen" viewBox="0 0 24 24">
+        <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+      </symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24">
+        <path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5" />
+      </symbol>
+      <symbol id="i-controls" viewBox="0 0 24 24">
+        <path d="M4 6h3m4 0h9M4 12h9m4 0h3M4 18h3m4 0h9M7 4v4m6 2v4m-6 2v4" />
+      </symbol>
+      <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m10 7 5 5-5 5m9-11v12" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></symbol>
+      <symbol id="i-pointer" viewBox="0 0 24 24">
+        <path d="m4 4 6 16 2.65-7.35L20 10 4 4Z" />
+      </symbol>
+    </svg>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/logo.svg" alt="" width="42" height="42" />
+        <div>
+          <h1>Lightnings</h1>
+          <p>Procedural Electricity Lab</p>
+        </div>
+      </div>
+      <div class="toolbar" role="group" aria-label="Playback and display">
+        <button
+          id="toggle-play"
+          class="icon-button playback"
+          type="button"
+          aria-label="Pause"
+          title="Pause (Space)"
+        >
+          <svg aria-hidden="true"><use href="#i-pause" /></svg><span>Pause</span>
+        </button>
+        <button
+          id="reset"
+          class="icon-button"
+          type="button"
+          aria-label="Reset simulation"
+          title="Reset simulation (R)"
+        >
+          <svg aria-hidden="true"><use href="#i-reset" /></svg>
+        </button>
+        <button
+          id="fullscreen"
+          class="icon-button"
+          type="button"
+          aria-label="Fullscreen"
+          title="Fullscreen (F)"
+        >
+          <svg aria-hidden="true"><use href="#i-fullscreen" /></svg>
+        </button>
+        <button
+          id="toggle-controls"
+          class="icon-button active"
+          type="button"
+          aria-expanded="true"
+          aria-controls="controls"
+          aria-label="Hide controls"
+          title="Hide controls (H)"
+        >
+          <svg aria-hidden="true"><use href="#i-controls" /></svg>
+        </button>
+      </div>
+    </header>
 
-  <script src="./main.js"></script>
-</body>
+    <main id="workspace" class="workspace" data-mode="orb" data-background="midnight">
+      <div class="scene" aria-hidden="true"></div>
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div id="interactive-area" class="interactive-area" aria-hidden="true"></div>
+      <div class="scene-title">
+        <h2 id="mode-title">Energy Orb</h2>
+        <p id="mode-description">
+          A moving sphere pulls branching lightning out of the surrounding field.
+        </p>
+      </div>
+      <div id="nodes" class="nodes" hidden>
+        <button
+          type="button"
+          id="source-node"
+          class="node"
+          aria-label="Source node"
+          aria-pressed="false"
+          title="Drag, or use arrow keys to move"
+        >
+          Source
+        </button>
+        <button
+          type="button"
+          id="target-node"
+          class="node"
+          aria-label="Target node"
+          aria-pressed="false"
+          title="Drag, or use arrow keys to move"
+        >
+          Target
+        </button>
+      </div>
+      <p id="unsupported" class="notice" hidden>
+        This browser could not start the graphics canvas.
+      </p>
+      <div class="scene-footer">
+        <div id="status" class="status" role="status"><i></i><span>Live</span></div>
+        <p class="interaction-hint">
+          <svg aria-hidden="true"><use href="#i-pointer" /></svg
+          ><span id="hint">Move your pointer to draw the orb. Press for a burst.</span>
+        </p>
+      </div>
+
+      <aside id="controls" class="controls" aria-label="Simulation controls">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg aria-hidden="true"><use href="#i-controls" /></svg>
+            <h2>Controls</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button panel-collapse"
+            id="collapse-controls"
+            aria-label="Collapse controls"
+            title="Collapse controls"
+          >
+            <svg aria-hidden="true"><use href="#i-collapse" /></svg>
+          </button>
+        </div>
+        <section class="panel-section">
+          <h3 id="mode-heading">Simulation mode</h3>
+          <div id="modes" class="mode-list" role="group" aria-labelledby="mode-heading"></div>
+        </section>
+        <section class="panel-section">
+          <h3 id="palette-heading">Color presets</h3>
+          <div id="palettes" class="swatches" role="group" aria-labelledby="palette-heading"></div>
+          <p id="palette-name" class="palette-name">Electric Blue</p>
+        </section>
+        <section class="panel-section field-settings">
+          <h3>Discharge</h3>
+          <div id="primary-sliders" class="sliders"></div>
+        </section>
+        <details id="more-settings">
+          <summary>
+            Advanced settings <svg aria-hidden="true"><use href="#i-chevron" /></svg>
+          </summary>
+          <div class="advanced">
+            <div id="advanced-sliders" class="sliders"></div>
+            <label class="select-row"
+              >Background
+              <select id="background"></select
+            ></label>
+            <label class="select-row"
+              >Graphics
+              <select id="quality"></select
+            ></label>
+            <label class="select-row"
+              >Motion
+              <select id="motion">
+                <option value="system">Use system setting</option>
+                <option value="reduced">Reduced</option>
+                <option value="full">Full</option>
+              </select>
+            </label>
+            <button id="low-intensity" class="panel-button" type="button">
+              Apply low intensity
+            </button>
+            <button id="enhanced" class="panel-button" type="button" aria-pressed="false">
+              Enable enhanced effects
+            </button>
+            <button id="restore" class="panel-button restore" type="button">
+              Restore default settings
+            </button>
+          </div>
+        </details>
+      </aside>
+    </main>
+
+    <dialog id="effects-dialog" aria-labelledby="effects-title" aria-describedby="effects-message">
+      <form method="dialog">
+        <h2 id="effects-title">Photosensitivity notice</h2>
+        <p id="effects-message">
+          Enhanced effects produce brighter, more frequent lightning. High contrast and flickering
+          can affect people sensitive to flashing lights.
+        </p>
+        <div class="dialog-actions">
+          <button value="cancel" autofocus>Cancel</button
+          ><button value="enable">Enable effects</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

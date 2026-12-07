@@ -1,0 +1,62 @@
+{
+  "sample": "mobile",
+  "chromium": "159.0.8154.6",
+  "elapsed": 30,
+  "fps": 60,
+  "medianFrameMs": 16.7,
+  "p95FrameMs": 16.7,
+  "p99FrameMs": 16.8,
+  "intervals": 0,
+  "peakTimers": 0,
+  "peak": {
+    "bolts": 18,
+    "sparks": 91,
+    "segments": 752
+  },
+  "finalScene": {
+    "time": 31.033333333332852,
+    "bolts": 13,
+    "segments": 516,
+    "sparks": 69,
+    "quality": "medium",
+    "running": true,
+    "orb": {
+      "x": 201.69686771491615,
+      "y": 254.6562633959836
+    },
+    "target": {
+      "x": 317.24,
+      "y": 211.8
+    },
+    "source": {
+      "x": 98.88,
+      "y": 293.34000000000003
+    },
+    "pointer": {
+      "x": 0,
+      "y": 0,
+      "active": false,
+      "pressed": false
+    },
+    "viewport": {
+      "x": 0,
+      "y": 91,
+      "width": 412,
+      "height": 302
+    },
+    "backingPixels": 718116
+  },
+  "heap": [
+    {
+      "atSeconds": 0,
+      "before": 2599896,
+      "after": 1127452
+    },
+    {
+      "atSeconds": 30,
+      "before": 4501824,
+      "after": 1332100
+    }
+  ],
+  "errors": []
+}
